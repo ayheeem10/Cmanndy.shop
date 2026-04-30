@@ -1,0 +1,87 @@
+<%- include('partials/header', { title: 'Contact' }) %>
+
+<div class="contact-page">
+  <div class="contact-hero">
+    <h1>Contactez-Nous</h1>
+    <p>Notre équipe est disponible 7j/7 pour vous aider</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-card">
+        <span>💬</span>
+        <h3>WhatsApp</h3>
+        <p>Réponse en moins de 2h</p>
+        <a href="https://wa.me/21600000000" target="_blank" class="btn-primary">Écrire sur WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <span>📞</span>
+        <h3>Téléphone</h3>
+        <p>+216 XX XXX XXX</p>
+        <p>Lun-Sam: 8h - 20h</p>
+      </div>
+      <div class="contact-card">
+        <span>📧</span>
+        <h3>Email</h3>
+        <p>contact@souq.tn</p>
+        <p>Réponse sous 24h</p>
+      </div>
+      <div class="contact-card">
+        <span>📍</span>
+        <h3>Localisation</h3>
+        <p>Tunis, Tunisie</p>
+        <p>Livraison nationale</p>
+      </div>
+    </div>
+
+    <div class="custom-order-form">
+      <h2>Commande Personnalisée</h2>
+      <p>Vous avez vu un produit sur AliExpress? Envoyez-nous le lien!</p>
+      <form class="contact-form">
+        <div class="form-group">
+          <label>Votre Nom</label>
+          <input type="text" placeholder="Prénom Nom" required>
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+216 XX XXX XXX" required>
+        </div>
+        <div class="form-group">
+          <label>Lien AliExpress du produit</label>
+          <input type="url" placeholder="https://aliexpress.com/item/...">
+        </div>
+        <div class="form-group">
+          <label>Votre Message</label>
+          <textarea rows="4" placeholder="Décrivez votre besoin..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-large" onclick="event.preventDefault(); alert('Message envoyé! Nous vous contacterons bientôt.')">
+          Envoyer la Demande
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Questions Fréquentes</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>📦 Combien de temps prend la livraison?</h4>
+        <p>En général 5 à 15 jours ouvrables selon le produit. Nous vous informons à chaque étape par WhatsApp.</p>
+      </div>
+      <div class="faq-item">
+        <h4>💰 Comment se passe le paiement?</h4>
+        <p>Paiement à la livraison en cash. Aucun paiement à l'avance sauf pour les commandes personnalisées.</p>
+      </div>
+      <div class="faq-item">
+        <h4>↩️ Puis-je retourner un produit?</h4>
+        <p>Oui, vous avez 7 jours pour retourner un produit défectueux. Contactez-nous par WhatsApp.</p>
+      </div>
+      <div class="faq-item">
+        <h4>🛒 Puis-je commander un produit AliExpress qui n'est pas sur votre site?</h4>
+        <p>Absolument! Envoyez-nous le lien et nous vous ferons un devis rapide.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

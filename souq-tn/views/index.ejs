@@ -1,0 +1,138 @@
+<%- include('partials/header', { title: 'Accueil' }) %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇹🇳 Livraison dans toute la Tunisie</div>
+    <h1>Import AliExpress<br><span class="hero-accent">Sans Frontières</span></h1>
+    <p>Les meilleurs produits du monde, livrés chez vous en Tunisie. Qualité garantie, prix imbattables.</p>
+    <div class="hero-actions">
+      <a href="/shop" class="btn-primary">Explorer la boutique</a>
+      <a href="/contact" class="btn-outline">Commande personnalisée</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Produits</span></div>
+      <div class="stat"><strong>2000+</strong><span>Clients</span></div>
+      <div class="stat"><strong>24</strong><span>Gouvernorats</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card floating" style="--delay: 0s">
+      <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=200&h=200&fit=crop" alt="">
+      <div><strong>Montre Smart</strong><br>89.900 DT</div>
+    </div>
+    <div class="hero-card floating" style="--delay: 0.5s">
+      <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200&h=200&fit=crop" alt="">
+      <div><strong>Écouteurs TWS</strong><br>39.900 DT</div>
+    </div>
+    <div class="hero-card floating" style="--delay: 1s">
+      <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=200&h=200&fit=crop" alt="">
+      <div><strong>Drone 4K</strong><br>299.000 DT</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bar">
+  <div class="feature">
+    <span class="feat-icon">🛡️</span>
+    <div><strong>Produits Vérifiés</strong><p>Chaque article inspecté avant livraison</p></div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">🚚</span>
+    <div><strong>Livraison Rapide</strong><p>5-15 jours dans tous les gouvernorats</p></div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">💰</span>
+    <div><strong>Paiement Livraison</strong><p>Payez à la réception chez vous</p></div>
+  </div>
+  <div class="feature">
+    <span class="feat-icon">↩️</span>
+    <div><strong>Retour Facile</strong><p>7 jours pour changer d'avis</p></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section categories-section">
+  <div class="section-header">
+    <h2>Parcourir par Catégorie</h2>
+    <a href="/shop" class="see-all">Tout voir →</a>
+  </div>
+  <div class="categories-grid">
+    <% categories.filter(c => c.id !== 'all').forEach(cat => { %>
+    <a href="/shop?category=<%= cat.id %>" class="cat-card">
+      <span class="cat-icon"><%= cat.icon %></span>
+      <span class="cat-name"><%= cat.name %></span>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="section">
+  <div class="section-header">
+    <h2>🔥 Meilleures Ventes</h2>
+    <a href="/shop?sort=popular" class="see-all">Voir tout →</a>
+  </div>
+  <div class="products-grid">
+    <% bestSellers.forEach(product => { %>
+    <%- include('partials/product-card', { product }) %>
+    <% }) %>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+  <div class="promo-content">
+    <span class="promo-tag">Offre Spéciale</span>
+    <h2>Commande Personnalisée?</h2>
+    <p>Vous avez vu un produit sur AliExpress que vous souhaitez ? Envoyez-nous le lien et nous le commandons pour vous !</p>
+    <a href="/contact" class="btn-primary">Demander un devis gratuit</a>
+  </div>
+  <div class="promo-emoji">📦✨</div>
+</section>
+
+<!-- ALL PRODUCTS -->
+<section class="section">
+  <div class="section-header">
+    <h2>Tous les Produits</h2>
+    <a href="/shop" class="see-all">Boutique complète →</a>
+  </div>
+  <div class="products-grid">
+    <% products.slice(0, 8).forEach(product => { %>
+    <%- include('partials/product-card', { product }) %>
+    <% }) %>
+  </div>
+  <div style="text-align:center; margin-top: 2rem;">
+    <a href="/shop" class="btn-primary">Voir tous les produits</a>
+  </div>
+</section>
+
+<!-- TRUST SECTION -->
+<section class="trust-section">
+  <h2>Pourquoi Choisir Souq.tn?</h2>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <span>⭐</span>
+      <h3>4.8/5 Satisfaction</h3>
+      <p>Plus de 2000 clients satisfaits dans toute la Tunisie</p>
+    </div>
+    <div class="trust-card">
+      <span>🔍</span>
+      <h3>Sélection Rigoureuse</h3>
+      <p>Chaque produit est testé et vérifié avant d'être proposé</p>
+    </div>
+    <div class="trust-card">
+      <span>📞</span>
+      <h3>Support 7j/7</h3>
+      <p>Notre équipe répond en moins de 2h sur WhatsApp</p>
+    </div>
+    <div class="trust-card">
+      <span>🏷️</span>
+      <h3>Prix Transparents</h3>
+      <p>Aucun frais cachés. Prix tout inclus, livraison comprise</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

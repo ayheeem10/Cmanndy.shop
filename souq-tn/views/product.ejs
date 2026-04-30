@@ -1,0 +1,116 @@
+<%- include('partials/header', { title: product.name }) %>
+
+<div class="product-detail-page">
+  <div class="breadcrumb">
+    <a href="/">Accueil</a> › <a href="/shop">Boutique</a> › <a href="/shop?category=<%= product.category %>"><%= product.category %></a> › <span><%= product.name %></span>
+  </div>
+
+  <div class="product-detail">
+    <!-- Images -->
+    <div class="product-gallery">
+      <div class="main-image-wrap">
+        <img src="<%= product.image %>" alt="<%= product.name %>" id="mainImg" class="main-image">
+        <% if (product.badge) { %><span class="product-badge"><%=product.badge%></span><% } %>
+      </div>
+      <div class="thumbnail-row">
+        <% product.images.forEach((img, i) => { %>
+        <img src="<%= img %>" alt="" class="thumb <%= i === 0 ? 'active' : '' %>" onclick="switchImg('<%= img %>', this)">
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-detail-info">
+      <span class="detail-category"><%= product.category %></span>
+      <h1><%= product.name %></h1>
+
+      <div class="detail-rating">
+        <div class="stars-large">
+          <% for(let i = 0; i < 5; i++) { %>
+            <span class="<%= i < Math.round(product.rating) ? 'star-filled' : 'star-empty' %>">★</span>
+          <% } %>
+        </div>
+        <span><%= product.rating %>/5 (<%= product.reviews %> avis)</span>
+      </div>
+
+      <div class="detail-price">
+        <span class="big-price"><%= product.price.toFixed(3) %> DT</span>
+        <span class="old-price"><%= product.originalPrice.toFixed(3) %> DT</span>
+        <span class="save-badge">Économisez <%= (product.originalPrice - product.price).toFixed(3) %> DT</span>
+      </div>
+
+      <p class="detail-desc"><%= product.description %></p>
+
+      <div class="feature-list">
+        <% product.features.forEach(f => { %>
+        <div class="feature-item">✅ <%= f %></div>
+        <% }) %>
+      </div>
+
+      <div class="shipping-info">
+        <div class="ship-item">📦 Livraison: <strong><%= product.shippingDays %></strong></div>
+        <div class="ship-item">🇹🇳 Disponible <strong>partout en Tunisie</strong></div>
+        <div class="ship-item">💰 Paiement <strong>à la livraison</strong></div>
+        <div class="ship-item">
+          <% if (product.stock <= 10) { %>
+          ⚠️ Plus que <strong><%= product.stock %> en stock !</strong>
+          <% } else { %>
+          ✅ En stock (<strong><%= product.stock %> disponibles</strong>)
+          <% } %>
+        </div>
+      </div>
+
+      <div class="qty-row">
+        <label>Quantité:</label>
+        <div class="qty-control">
+          <button onclick="changeQty(-1)">−</button>
+          <input type="number" id="qtyInput" value="1" min="1" max="<%= product.stock %>">
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn-primary btn-large" onclick="addToCartDetail()">🛒 Ajouter au Panier</button>
+        <a href="/checkout" class="btn-outline btn-large" onclick="addToCartDetail(); return true;">⚡ Commander Maintenant</a>
+      </div>
+
+      <div class="share-row">
+        <span>Partager:</span>
+        <a href="https://wa.me/?text=<%= encodeURIComponent(product.name + ' - ' + product.price.toFixed(3) + ' DT') %>" target="_blank" class="share-wa">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <% if (related.length > 0) { %>
+  <section class="related-section">
+    <h2>Produits Similaires</h2>
+    <div class="products-grid">
+      <% related.forEach(p => { %>
+      <%- include('partials/product-card', { product: p }) %>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+</div>
+
+<script>
+function switchImg(src, el) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(delta) {
+  const input = document.getElementById('qtyInput');
+  const newVal = Math.max(1, Math.min(<%= product.stock %>, parseInt(input.value) + delta));
+  input.value = newVal;
+}
+function addToCartDetail() {
+  const qty = parseInt(document.getElementById('qtyInput').value);
+  for(let i = 0; i < qty; i++) {
+    addToCart(<%= product.id %>, '<%= product.name.replace(/'/g, "\\'") %>', <%= product.price %>, '<%= product.image %>');
+  }
+}
+</script>
+
+<%- include('partials/footer') %>

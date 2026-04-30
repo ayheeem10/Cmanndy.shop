@@ -1,0 +1,75 @@
+<%- include('partials/header', { title: 'Boutique' }) %>
+
+<div class="shop-page">
+  <aside class="shop-sidebar">
+    <div class="sidebar-section">
+      <h3>Catégories</h3>
+      <% categories.forEach(cat => { %>
+      <a href="/shop?category=<%= cat.id %><%= sort ? '&sort=' + sort : '' %>"
+         class="sidebar-cat <%= category === cat.id ? 'active' : '' %>">
+        <span><%= cat.icon %></span> <%= cat.name %>
+      </a>
+      <% }) %>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Trier par</h3>
+      <a href="/shop?category=<%= category %>&sort=popular" class="sidebar-sort <%= sort === 'popular' ? 'active' : '' %>">🔥 Populaire</a>
+      <a href="/shop?category=<%= category %>&sort=rating" class="sidebar-sort <%= sort === 'rating' ? 'active' : '' %>">⭐ Mieux noté</a>
+      <a href="/shop?category=<%= category %>&sort=price-asc" class="sidebar-sort <%= sort === 'price-asc' ? 'active' : '' %>">💰 Prix croissant</a>
+      <a href="/shop?category=<%= category %>&sort=price-desc" class="sidebar-sort <%= sort === 'price-desc' ? 'active' : '' %>">💎 Prix décroissant</a>
+    </div>
+
+    <div class="sidebar-section promo-sidebar">
+      <span>💬</span>
+      <p>Besoin d'un produit spécifique?</p>
+      <a href="/contact" class="btn-primary" style="font-size:0.85rem; padding: 0.6rem 1rem;">Demande personnalisée</a>
+    </div>
+  </aside>
+
+  <main class="shop-main">
+    <div class="shop-header">
+      <div class="shop-title">
+        <% if (search) { %>
+          <h1>Résultats pour "<%= search %>"</h1>
+        <% } else if (category !== 'all') { %>
+          <h1><%= categories.find(c => c.id === category)?.name || 'Boutique' %></h1>
+        <% } else { %>
+          <h1>Toute la Boutique</h1>
+        <% } %>
+        <span class="result-count"><%= products.length %> produits</span>
+      </div>
+
+      <form class="shop-search-form" action="/shop" method="GET">
+        <input type="hidden" name="category" value="<%= category %>">
+        <input type="text" name="search" value="<%= search %>" placeholder="Rechercher...">
+        <button type="submit">🔍</button>
+      </form>
+    </div>
+
+    <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <span>😔</span>
+      <h2>Aucun produit trouvé</h2>
+      <p>Essayez une autre recherche ou explorez toutes les catégories</p>
+      <a href="/shop" class="btn-primary">Voir tous les produits</a>
+    </div>
+    <% } else { %>
+    <div class="products-grid">
+      <% products.forEach(product => { %>
+      <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+    <% } %>
+  </main>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="quickViewModal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

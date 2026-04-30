@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>Souq.tn - Import AliExpress Tunisie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">🛍️</span>
+      <span class="logo-text">Souq<span class="logo-tn">.tn</span></span>
+    </a>
+
+    <div class="nav-search">
+      <form action="/shop" method="GET">
+        <input type="text" name="search" placeholder="Chercher un produit..." autocomplete="off">
+        <button type="submit">🔍</button>
+      </form>
+    </div>
+
+    <div class="nav-links">
+      <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Accueil</a>
+      <a href="/shop" class="<%= currentPage === 'shop' ? 'active' : '' %>">Boutique</a>
+      <a href="/contact" class="<%= currentPage === 'contact' ? 'active' : '' %>">Contact</a>
+      <a href="/cart" class="cart-btn">
+        <span>🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">Accueil</a>
+    <a href="/shop">Boutique</a>
+    <a href="/contact">Contact</a>
+    <a href="/cart">🛒 Panier (<span id="cartCountMobile">0</span>)</a>
+  </div>
+</nav>
+
+<div class="topbar">
+  <span>🇹🇳 Livraison partout en Tunisie</span>
+  <span>📦 5-15 jours ouvrables</span>
+  <span>💬 WhatsApp: +216 XX XXX XXX</span>
+</div>

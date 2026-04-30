@@ -1,0 +1,46 @@
+<%- include('partials/header', { title: 'Commande Confirmée' }) %>
+
+<div class="success-page">
+  <div class="success-card">
+    <div class="success-animation">
+      <div class="checkmark">✅</div>
+      <div class="confetti">🎉</div>
+    </div>
+    <h1>Commande Confirmée!</h1>
+    <p class="order-id">N° de commande: <strong><%= orderId %></strong></p>
+    <p class="success-msg">
+      Merci pour votre commande! Nous l'avons bien reçue et nous vous contacterons par téléphone pour confirmer les détails de livraison.
+    </p>
+
+    <div class="next-steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div>
+          <strong>Confirmation</strong>
+          <p>Vous recevrez un appel sous 24h</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div>
+          <strong>Expédition</strong>
+          <p>Votre commande est préparée et expédiée</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div>
+          <strong>Livraison</strong>
+          <p>Réception et paiement à la livraison</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-actions">
+      <a href="/shop" class="btn-primary">Continuer les achats</a>
+      <a href="https://wa.me/21600000000?text=Bonjour, j'ai passé la commande <%= orderId %>" target="_blank" class="btn-outline">💬 Contacter via WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
